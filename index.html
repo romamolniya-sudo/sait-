@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Терапевтический онлайн клуб Ульяны Мамедовой</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script src="image-slot.js"></script>
+<style>
+  :root{
+    --bg: #F4EFE6;
+    --bg-soft: #FBF8F1;
+    --bg-deep: #2A1B1A;
+    --ink: #2B2220;
+    --ink-soft: #6B5E57;
+    --wine: #7E2231;
+    --wine-deep: #5E1825;
+    --rose: #C9A09A;
+    --line: #DDD2C2;
+    --serif: "Cormorant Garamond", serif;
+    --sans: "Manrope", sans-serif;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img{ display:block; max-width:100%; }
+  a{ color: inherit; text-decoration: none; }
+  .wrap{ max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+  h1,h2,h3{ font-family: var(--serif); font-weight: 600; line-height: 1.12; text-wrap: balance; }
+  h2{ font-size: clamp(34px, 4.2vw, 52px); }
+  .eyebrow{
+    font-family: var(--sans); font-size: 12px; font-weight: 700;
+    letter-spacing: .22em; text-transform: uppercase; color: var(--wine);
+    display:flex; align-items:center; gap:14px; margin-bottom: 22px;
+  }
+  .eyebrow::before{ content:""; width:34px; height:1px; background: var(--wine); }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    background: var(--wine); color: #FBF4EA;
+    font-family: var(--sans); font-weight: 600; font-size: 16px;
+    padding: 18px 38px; border-radius: 999px; border: 1px solid var(--wine);
+    cursor: pointer; transition: background .25s, transform .25s;
+    min-height: 56px;
+  }
+  .btn:hover{ background: var(--wine-deep); transform: translateY(-2px); }
+  .btn.ghost{ background: transparent; color: var(--wine); }
+  .btn.ghost:hover{ background: var(--wine); color: #FBF4EA; }
+  .btn.light{ background:#FBF4EA; color: var(--wine); border-color:#FBF4EA; }
+  .btn.light:hover{ background:#fff; }
+
+  /* ---------- header ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; gap: 32px;
+    padding: 16px 0;
+  }
+  .logo{ font-family: var(--serif); font-size: 22px; font-weight: 700; line-height:1.1; }
+  .logo em{ display:block; font-family: var(--sans); font-style: normal; font-size: 10px;
+    letter-spacing: .28em; text-transform: uppercase; color: var(--ink-soft); font-weight:600; }
+  .nav-links{ display:flex; gap: 26px; margin-left:auto; font-size: 14px; font-weight: 600; }
+  .nav-links a{ color: var(--ink-soft); transition: color .2s; }
+  .nav-links a:hover{ color: var(--wine); }
+  .nav .btn{ padding: 12px 24px; min-height: 0; font-size: 14px; }
+  @media (max-width: 900px){ .nav-links{ display:none; } .nav .btn{ margin-left:auto; } }
+
+  /* ---------- hero ---------- */
+  .hero{ position: relative; overflow: hidden; }
+  .hero .wrap{ padding: 0 64px; }
+  @media (max-width: 700px){ .hero .wrap{ padding: 0 28px; } }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.05fr .95fr; gap: 40px;
+    align-items: center; padding: 64px 0 0;
+  }
+  .hero h1{ font-size: clamp(40px, 5vw, 66px); font-weight: 600; }
+  .hero h1 .name{ font-style: italic; color: var(--wine); }
+  .hero .lede{ font-size: 20px; margin-top: 26px; max-width: 30em; text-wrap: pretty; }
+  .hero .sub{ color: var(--ink-soft); margin-top: 16px; max-width: 32em; text-wrap: pretty; }
+  .hero-photo{ position: relative; align-self: end; }
+  .hero-photo img{
+    width: 100%; aspect-ratio: 4/4.6; object-fit: cover; object-position: 70% 20%;
+    border-radius: 300px 300px 0 0;
+  }
+  .hero-quote{
+    margin-top: 48px; margin-bottom: 56px;
+    display:grid; grid-template-columns: 56px 1fr; gap: 20px; max-width: 620px;
+  }
+  .hero-quote .mark{
+    font-family: var(--serif); font-size: 80px; line-height: .6; color: var(--rose);
+  }
+  .hero-quote p{ font-family: var(--serif); font-size: 21px; font-style: italic; line-height: 1.45; text-wrap: pretty; }
+  .hero .btn-row{ margin: 40px 0 0; display:flex; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 900px){
+    .hero-grid{ grid-template-columns: 1fr; }
+    .hero-photo{ order: -1; max-width: 420px; }
+  }
+
+  section{ padding: 96px 0; }
+
+  /* ---------- audience ---------- */
+  .audience{ background: var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .aud-grid{ display:grid; grid-template-columns: 380px 1fr; gap: 56px; align-items: start; }
+  .aud-left{ position: sticky; top: 110px; }
+  .aud-left img{
+    width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 18px; margin-top: 34px;
+  }
+  .aud-list{ display:grid; gap: 14px; }
+  .aud-item{
+    display:grid; grid-template-columns: 64px 1fr; align-items: center; gap: 22px;
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px 28px;
+  }
+  .aud-item .num{
+    font-family: var(--serif); font-size: 34px; font-style: italic; color: var(--rose);
+    border-right: 1px solid var(--line); height: 100%; display:flex; align-items:center;
+  }
+  .aud-item p{ text-wrap: pretty; }
+  .aud-note{
+    margin-top: 30px; display:flex; flex-wrap: wrap; align-items:center; gap: 24px;
+    justify-content: space-between;
+  }
+  .aud-note p{ font-family: var(--serif); font-size: 24px; font-style: italic; max-width: 24em; text-wrap: pretty; }
+  @media (max-width: 900px){ .aud-grid{ grid-template-columns: 1fr; } .aud-left{ position: static; } }
+
+  /* ---------- reviews ribbon ---------- */
+  .reviews .head-row{
+    display:flex; align-items: flex-end; justify-content: space-between; gap: 30px; flex-wrap: wrap;
+    margin-bottom: 44px;
+  }
+  .ribbon{
+    display:flex; gap: 20px; overflow-x: auto; padding: 4px 28px 26px;
+    scroll-snap-type: x mandatory;
+    max-width: 1180px; margin: 0 auto;
+    scrollbar-width: thin; scrollbar-color: var(--rose) transparent;
+  }
+  .review-card{
+    flex: 0 0 340px; scroll-snap-align: start;
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden; display:flex; flex-direction: column;
+  }
+  .review-card img{ width: 100%; height: 240px; object-fit: cover; }
+  .review-card .body{ padding: 24px 26px 28px; display:flex; flex-direction:column; gap: 12px; flex:1; }
+  .review-card .who{ font-weight: 700; font-size: 15px; color: var(--wine); }
+  .review-card .quote{ font-size: 15.5px; color: var(--ink); text-wrap: pretty; }
+  .reviews .cta-center{ display:flex; justify-content: center; margin-top: 36px; }
+
+  /* ---------- about ---------- */
+  .about{ background: var(--bg-deep); color: #EFE5D9; }
+  .about .eyebrow{ color: var(--rose); }
+  .about .eyebrow::before{ background: var(--rose); }
+  .about-grid{ display:grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; }
+  .about-photo img{
+    width:100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 240px 240px 18px 18px;
+  }
+  .about h2{ color: #F7EFE3; }
+  .about ul{ list-style:none; margin-top: 34px; display:grid; gap: 0; }
+  .about li{
+    padding: 15px 0 15px 34px; position: relative; border-bottom: 1px solid #463230;
+    text-wrap: pretty;
+  }
+  .about li::before{
+    content:""; position:absolute; left: 4px; top: 26px;
+    width: 7px; height: 7px; transform: rotate(45deg); background: var(--rose);
+  }
+  .about .idea{
+    margin-top: 36px; font-family: var(--serif); font-size: 23px; font-style: italic;
+    line-height: 1.45; color: #E4CFBB; text-wrap: pretty;
+  }
+  @media (max-width: 900px){ .about-grid{ grid-template-columns: 1fr; } }
+
+  /* ---------- growth points ---------- */
+  .growth-cards{ display:grid; gap: 26px; margin-top: 10px; }
+  .growth{
+    display:grid; grid-template-columns: 440px 1fr; background: #fff;
+    border: 1px solid var(--line); border-radius: 20px; overflow:hidden; min-height: 330px;
+  }
+  .growth:nth-child(even){ grid-template-columns: 1fr 440px; }
+  .growth:nth-child(even) figure{ order: 2; }
+  .growth figure{ position:relative; }
+  .growth figure img{ position:absolute; inset:0; width:100%; height:100%; object-fit: cover; }
+  .growth .txt{ padding: 44px 48px; display:flex; flex-direction:column; justify-content:center; }
+  .growth h3{ font-size: 32px; margin-bottom: 14px; color: var(--wine); }
+  .growth p{ color: var(--ink-soft); text-wrap: pretty; max-width: 36em; }
+  .growth .tag{
+    font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 16px;
+  }
+  .growth-cta{
+    margin-top: 48px; text-align:center; display:flex; flex-direction:column; align-items:center; gap: 24px;
+  }
+  .growth-cta p{ font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); font-style: italic; }
+  @media (max-width: 900px){
+    .growth, .growth:nth-child(even){ grid-template-columns: 1fr; }
+    .growth:nth-child(even) figure{ order: 0; }
+    .growth figure{ min-height: 280px; }
+  }
+
+  /* ---------- routes ---------- */
+  .routes{ background: var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .routes .intro{ max-width: 50em; color: var(--ink-soft); margin-top: 22px; text-wrap: pretty; }
+  .route-tabs{
+    display:flex; gap: 10px; flex-wrap: wrap; margin: 44px 0 36px;
+  }
+  .route-tab{
+    font-family: var(--sans); font-size: 15px; font-weight: 600;
+    border: 1px solid var(--line); background: #fff; color: var(--ink-soft);
+    border-radius: 999px; padding: 13px 26px; cursor: pointer; transition: all .2s;
+    min-height: 48px;
+  }
+  .route-tab:hover{ border-color: var(--wine); color: var(--wine); }
+  .route-tab.active{ background: var(--wine); border-color: var(--wine); color: #FBF4EA; }
+  .route-panel{ display:none; }
+  .route-panel.active{ display:block; animation: fadeUp .4s ease; }
+  @keyframes fadeUp{ from{ opacity:0; transform: translateY(10px);} to{ opacity:1; transform:none;} }
+
+  .route-pain{
+    font-family: var(--serif); font-size: clamp(24px, 2.6vw, 32px); font-style: italic;
+    line-height: 1.35; max-width: 30em; text-wrap: pretty; margin-bottom: 40px;
+  }
+  .route-pain::before{ content:"— "; color: var(--rose); }
+
+  .route-map{
+    background: #fff; border: 1px solid var(--line); border-radius: 20px;
+    padding: 36px 38px 42px; overflow-x: auto;
+  }
+  .route-map .map-title{
+    font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--wine); margin-bottom: 30px;
+  }
+  .steps{ display:flex; align-items: stretch; min-width: 760px; }
+  .step{ flex:1; position: relative; padding: 0 18px 0 0; }
+  .step .dot{
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--bg); border: 1px solid var(--rose);
+    color: var(--wine); font-family: var(--serif); font-style: italic; font-size: 19px; font-weight:600;
+    display:flex; align-items:center; justify-content:center; position: relative; z-index:1;
+  }
+  .step.final .dot{ background: var(--wine); border-color: var(--wine); color:#FBF4EA; font-size: 15px; }
+  .step::after{
+    content:""; position:absolute; top: 19px; left: 38px; right: 0;
+    border-top: 2px dashed var(--rose); opacity:.55;
+  }
+  .step:last-child::after{ display:none; }
+  .step .lbl{ margin-top: 16px; font-size: 14.5px; line-height: 1.45; color: var(--ink); padding-right: 8px; text-wrap: pretty; }
+  .step.final .lbl{ font-weight: 700; color: var(--wine); }
+
+  .route-cols{ display:grid; grid-template-columns: 1fr 1.25fr; gap: 26px; margin-top: 26px; align-items: start; }
+  .route-result{
+    background: var(--wine); color: #F6E9DC; border-radius: 20px; padding: 36px 38px;
+  }
+  .route-result h4, .route-case h4{
+    font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 24px;
+  }
+  .route-result ul{ list-style: none; display:grid; gap: 14px; }
+  .route-result li{ padding-left: 30px; position: relative; text-wrap: pretty; }
+  .route-result li::before{
+    content:""; position:absolute; left:2px; top: 9px; width: 12px; height: 7px;
+    border-left: 2px solid var(--rose); border-bottom: 2px solid var(--rose); transform: rotate(-45deg);
+  }
+  .route-case{
+    background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 36px 38px;
+  }
+  .route-case h4{ color: var(--wine); }
+  .case-head{ display:flex; align-items:center; gap: 18px; margin-bottom: 24px; }
+  .case-head img{ width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+  .case-head .nm{ font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.2; }
+  .points{ display:grid; gap: 18px; }
+  .point .pt-lbl{
+    display:inline-block; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--wine); background: color-mix(in srgb, var(--wine) 9%, #fff);
+    border-radius: 999px; padding: 4px 12px; margin-bottom: 8px;
+  }
+  .point p{ font-size: 15.5px; color: var(--ink); text-wrap: pretty; }
+  .point p + p{ margin-top: 6px; }
+  .route-cta{
+    margin-top: 34px; display:flex; align-items:center; justify-content: space-between; gap: 26px; flex-wrap: wrap;
+    background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 28px 38px;
+  }
+  .route-cta p{ font-family: var(--serif); font-size: 24px; font-style: italic; text-wrap: pretty; }
+  @media (max-width: 900px){ .route-cols{ grid-template-columns: 1fr; } }
+
+  /* ---------- included ---------- */
+  .included h2{ max-width: 16em; }
+  .inc-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 48px; }
+  .inc-card{
+    background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 38px 40px;
+  }
+  .inc-card.flag{ background: var(--bg-deep); color: #EFE5D9; border-color: var(--bg-deep); }
+  .inc-card h3{ font-size: 27px; color: var(--wine); margin-bottom: 22px; }
+  .inc-card.flag h3{ color: #E4CFBB; }
+  .inc-card ul{ list-style:none; display:grid; gap: 12px; }
+  .inc-card li{ padding-left: 26px; position: relative; font-size: 15.5px; text-wrap: pretty; }
+  .inc-card li::before{
+    content:""; position:absolute; left: 2px; top: 10px;
+    width: 6px; height: 6px; transform: rotate(45deg); background: var(--rose);
+  }
+  .inc-cta{ display:flex; justify-content:center; margin-top: 44px; }
+  @media (max-width: 900px){ .inc-grid{ grid-template-columns: 1fr; } }
+
+  /* ---------- join ---------- */
+  .join{ background: var(--bg-deep); color: #EFE5D9; padding: 0; }
+  .join-grid{ display:grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .join .txt{ padding: 100px 70px 100px 0; display:flex; flex-direction:column; align-items:flex-start; }
+  .join .eyebrow{ color: var(--rose); }
+  .join .eyebrow::before{ background: var(--rose); }
+  .join h2{ color: #F7EFE3; }
+  .join figure{ position: relative; min-height: 480px; }
+  .join figure img{ position:absolute; inset:0; width:100%; height:100%; object-fit: cover; object-position: 80% 30%; }
+  .join-facts{ margin: 36px 0 8px; display:grid; gap: 0; width:100%; max-width: 460px; }
+  .join-fact{ padding: 18px 0; border-bottom: 1px solid #463230; display:flex; align-items: baseline; gap: 16px; }
+  .join-fact .k{ font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--rose); min-width: 36px; }
+  .join-fact p{ text-wrap: pretty; }
+  .join .price{ font-family: var(--serif); font-size: clamp(38px, 4vw, 54px); font-weight: 600; color:#F7EFE3; margin-top: 26px; }
+  .join .price span{ font-size: 22px; font-style: italic; color: var(--rose); }
+  .join .q{ margin-top: 26px; font-family: var(--serif); font-style: italic; font-size: 23px; color:#E4CFBB; }
+  .join .btn{ margin-top: 34px; }
+  @media (max-width: 900px){
+    .join-grid{ grid-template-columns: 1fr; }
+    .join .txt{ padding: 70px 0; }
+    .join figure{ min-height: 380px; order: -1; }
+    .join .wrap{ display:block; }
+  }
+
+  /* ---------- inside ---------- */
+  .inside-list{ display:grid; gap: 18px; margin-top: 48px; }
+  .inside-item{
+    display:grid; grid-template-columns: 1fr 360px; gap: 40px; align-items: center;
+    background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 36px 40px;
+  }
+  .inside-item .n{
+    font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--rose); margin-bottom: 10px;
+  }
+  .inside-item h3{ font-size: 27px; color: var(--wine); margin-bottom: 12px; }
+  .inside-item p{ color: var(--ink-soft); text-wrap: pretty; max-width: 32em; }
+  .inside-item image-slot{ width: 100%; height: 220px; }
+  @media (max-width: 900px){ .inside-item{ grid-template-columns: 1fr; } }
+
+  /* ---------- bonuses ---------- */
+  .bonuses{ background: var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .bonus-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .bonus-card{
+    background:#fff; border: 1px solid var(--line); border-radius: 20px; padding: 36px 34px;
+    display:flex; flex-direction:column; gap: 14px;
+  }
+  .bonus-card .n{ font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--rose); }
+  .bonus-card h3{ font-size: 24px; color: var(--wine); }
+  .bonus-card p{ color: var(--ink-soft); font-size: 15.5px; text-wrap: pretty; }
+  .bonus-photo{
+    margin-top: 56px; display:grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border-radius: 20px; overflow:hidden; border: 1px solid var(--line); background: #fff;
+  }
+  .bonus-photo img{ width:100%; height: 100%; min-height: 360px; object-fit: cover; }
+  .bonus-photo .cap{
+    padding: 56px; display:flex; flex-direction:column; justify-content:center; gap: 22px; align-items: flex-start;
+  }
+  .bonus-photo .cap p{ font-family: var(--serif); font-size: 27px; font-style: italic; line-height: 1.4; text-wrap: pretty; }
+  @media (max-width: 900px){ .bonus-grid{ grid-template-columns: 1fr; } .bonus-photo{ grid-template-columns: 1fr; } }
+
+  /* ---------- faq ---------- */
+  .faq-grid{ display:grid; grid-template-columns: 1fr 380px; gap: 60px; align-items:start; margin-top: 48px; }
+  .faq-side{ position: sticky; top: 110px; }
+  .faq-side img{ width:100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 18px; }
+  details{
+    border-bottom: 1px solid var(--line);
+  }
+  summary{
+    list-style:none; cursor:pointer; padding: 24px 44px 24px 0; position: relative;
+    font-family: var(--serif); font-size: 23px; font-weight: 600; line-height: 1.3;
+  }
+  summary::-webkit-details-marker{ display:none; }
+  summary::after{
+    content:""; position:absolute; right: 6px; top: 50%; width: 12px; height: 12px;
+    border-right: 2px solid var(--wine); border-bottom: 2px solid var(--wine);
+    transform: translateY(-70%) rotate(45deg); transition: transform .25s;
+  }
+  details[open] summary::after{ transform: translateY(-30%) rotate(225deg); }
+  .faq-a{ padding: 0 0 28px; color: var(--ink-soft); max-width: 42em; }
+  .faq-a p + p{ margin-top: 10px; }
+  .faq-a ul{ margin: 10px 0 0 20px; display:grid; gap: 6px; }
+  @media (max-width: 900px){ .faq-grid{ grid-template-columns: 1fr; } .faq-side{ position: static; max-width: 420px; } }
+
+  /* ---------- care ---------- */
+  .care{
+    background: var(--wine); color: #F6E9DC;
+  }
+  .care .wrap{ display:flex; align-items:center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+  .care h2{ color: #FBF4EA; font-size: clamp(30px, 3.6vw, 44px); }
+  .care p{ margin-top: 14px; max-width: 30em; color: #EDD7C4; text-wrap: pretty; }
+
+  footer{ padding: 36px 0; }
+  footer .wrap{ display:flex; align-items:center; justify-content:space-between; gap: 24px; flex-wrap: wrap; color: var(--ink-soft); font-size: 14px; }
+  footer a{ border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  /* ============================================================
+     MODERN LAYER: glow, glass, gradients, micro-animations
+     ============================================================ */
+  body{
+    background:
+      radial-gradient(1100px 600px at 85% -5%, rgba(201,160,154,.28), transparent 60%),
+      radial-gradient(900px 700px at -10% 30%, rgba(126,34,49,.07), transparent 55%),
+      linear-gradient(180deg, #F7F2E8 0%, var(--bg) 45%, #F0E8DA 100%);
+  }
+
+  /* glass header */
+  header{
+    background: rgba(250,246,238,.55);
+    backdrop-filter: blur(18px) saturate(1.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    border-bottom: 1px solid rgba(255,255,255,.6);
+    box-shadow: 0 10px 34px -24px rgba(43,34,32,.35);
+  }
+  .nav-links a{ position: relative; }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:-6px; width:100%; height:2px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--wine), var(--rose));
+    transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+  }
+  .nav-links a:hover::after{ transform: scaleX(1); }
+
+  /* buttons: glow + sheen sweep */
+  .btn{
+    position: relative; overflow: hidden;
+    background-image: linear-gradient(120deg, var(--wine), #94303C 55%, var(--wine-deep));
+    box-shadow: 0 14px 32px -14px rgba(126,34,49,.55);
+  }
+  .btn::after{
+    content:""; position:absolute; top:0; left:-80%; width: 55%; height:100%;
+    transform: skewX(-22deg);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent);
+    transition: left .6s ease; pointer-events:none;
+  }
+  .btn:hover::after{ left: 130%; }
+  .btn:hover{ box-shadow: 0 22px 46px -16px rgba(126,34,49,.65); transform: translateY(-3px); }
+  .btn.ghost{ background-image: none; box-shadow: none; }
+  .btn.ghost:hover{ box-shadow: 0 16px 36px -16px rgba(126,34,49,.5); }
+  .btn.light{ background-image: linear-gradient(120deg, #FFFDF8, #F4E7D4); box-shadow: 0 14px 32px -14px rgba(0,0,0,.35); }
+
+  /* hero glow orbs + gradient name */
+  .hero .wrap{ position: relative; z-index: 1; }
+  .hero::before{
+    content:""; position:absolute; top:-220px; right:-160px; width: 720px; height: 720px; border-radius:50%;
+    background: radial-gradient(circle, rgba(201,160,154,.5), transparent 65%);
+    filter: blur(60px); pointer-events:none;
+  }
+  .hero::after{
+    content:""; position:absolute; bottom:-180px; left:-200px; width: 560px; height: 560px; border-radius:50%;
+    background: radial-gradient(circle, rgba(126,34,49,.16), transparent 65%);
+    filter: blur(70px); pointer-events:none;
+  }
+  .hero h1 .name{
+    background: linear-gradient(105deg, var(--wine) 25%, #C46A6F 50%, var(--wine) 75%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-photo{ z-index: 1; }
+  .hero-photo::before{
+    content:""; position:absolute; inset: -10% -14%; border-radius: 50%; z-index: -1;
+    background: radial-gradient(circle, rgba(126,34,49,.2), rgba(201,160,154,.22) 45%, transparent 72%);
+    filter: blur(46px); pointer-events: none;
+  }
+
+  /* glass cards */
+  .aud-item, .inc-card:not(.flag), .bonus-card, .inside-item, .route-map, .route-case, .route-cta, .review-card{
+    background: rgba(255,255,255,.58);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-color: rgba(255,255,255,.85);
+    box-shadow: 0 18px 40px -30px rgba(43,34,32,.4);
+  }
+
+  /* micro-animations on hover */
+  .aud-item, .review-card, .inc-card, .bonus-card, .inside-item, .growth, .route-case, .route-map, .route-cta{
+    transition: transform .35s cubic-bezier(.22,.61,.36,1), box-shadow .35s ease, border-color .35s ease;
+  }
+  .aud-item:hover, .review-card:hover, .inc-card:hover, .bonus-card:hover, .inside-item:hover, .route-case:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 30px 60px -28px rgba(126,34,49,.32);
+    border-color: rgba(201,160,154,.9);
+  }
+  .growth:hover{ box-shadow: 0 30px 60px -28px rgba(126,34,49,.28); }
+  .review-card img, .growth figure img{ transition: transform .7s cubic-bezier(.22,.61,.36,1); }
+  .review-card:hover img{ transform: scale(1.05); }
+  .growth:hover figure img{ transform: scale(1.04); }
+  .route-tab{ transition: all .25s ease; }
+  .route-tab:hover{ transform: translateY(-2px); box-shadow: 0 12px 26px -16px rgba(126,34,49,.4); }
+  .route-tab.active{ background-image: linear-gradient(120deg, var(--wine), #94303C); box-shadow: 0 14px 30px -14px rgba(126,34,49,.55); }
+  summary{ transition: color .25s ease; }
+  summary:hover{ color: var(--wine); }
+  .case-head img{ transition: transform .35s ease; }
+  .route-case:hover .case-head img{ transform: scale(1.08); }
+  .aud-left img, .about-photo img, .faq-side img{ transition: transform .6s cubic-bezier(.22,.61,.36,1), box-shadow .6s ease; }
+  .aud-left img:hover, .about-photo img:hover, .faq-side img:hover{ transform: scale(1.02); }
+
+  /* dark sections: wine / rose glow */
+  .about, .join, .care{ position: relative; overflow: hidden; }
+  .about .wrap, .join .join-grid, .care .wrap{ position: relative; z-index: 1; }
+  .about::before{
+    content:""; position:absolute; top:-200px; left:-180px; width: 620px; height: 620px; border-radius:50%;
+    background: radial-gradient(circle, rgba(201,160,154,.26), transparent 65%);
+    filter: blur(56px); pointer-events:none;
+  }
+  .about::after{
+    content:""; position:absolute; bottom:-220px; right:-140px; width: 560px; height: 560px; border-radius:50%;
+    background: radial-gradient(circle, rgba(126,34,49,.45), transparent 65%);
+    filter: blur(72px); pointer-events:none;
+  }
+  .join::after{
+    content:""; position:absolute; bottom:-200px; left:6%; width: 560px; height: 560px; border-radius:50%;
+    background: radial-gradient(circle, rgba(126,34,49,.55), transparent 65%);
+    filter: blur(76px); pointer-events:none;
+  }
+  .care{ background: linear-gradient(115deg, var(--wine-deep), var(--wine) 55%, #94303C); }
+  .care::before{
+    content:""; position:absolute; top:-160px; right:8%; width: 480px; height: 480px; border-radius:50%;
+    background: radial-gradient(circle, rgba(255,214,180,.3), transparent 65%);
+    filter: blur(60px); pointer-events:none;
+  }
+  .inc-card.flag{
+    background-image: linear-gradient(135deg, #33201F, var(--bg-deep) 60%, #3A2422);
+    box-shadow: 0 24px 50px -28px rgba(42,27,26,.7);
+  }
+
+  /* reveal on scroll */
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .85s cubic-bezier(.22,.61,.36,1), transform .85s cubic-bezier(.22,.61,.36,1);
+      transition-delay: var(--d, 0s);
+      will-change: opacity, transform;
+    }
+    .reveal.in{ opacity: 1; transform: none; }
+    .hero h1 .name{ animation: nameShimmer 7s linear infinite; }
+    .hero::before{ animation: orbDrift 16s ease-in-out infinite alternate; }
+  }
+  @keyframes nameShimmer{ to{ background-position: -220% 0; } }
+  @keyframes orbDrift{ from{ transform: translate(0,0); } to{ transform: translate(-50px, 36px); } }
+</style>
+</head>
+<body>
+
+<template id="__bundler_thumbnail" data-bg-color="#F4EFE6">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#F4EFE6"></rect>
+    <circle cx="600" cy="330" r="150" fill="none" stroke="#C9A09A" stroke-width="6"></circle>
+    <text x="600" y="385" text-anchor="middle" font-family="Georgia, serif" font-size="160" font-style="italic" fill="#7E2231">УМ</text>
+    <rect x="450" y="540" width="300" height="8" rx="4" fill="#C9A09A"></rect>
+  </svg>
+</template>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Ульяна Мамедова<em>терапевтический клуб</em></a>
+    <nav class="nav-links">
+      <a href="#reviews">Отзывы</a>
+      <a href="#about">Обо мне</a>
+      <a href="#routes">Маршруты</a>
+      <a href="#inside">Что внутри</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="btn" href="#join">Вступить в клуб</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" data-screen-label="Главный экран" style="padding-bottom: 0;">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Терапевтический онлайн клуб <span class="name">Ульяны Мамедовой</span></h1>
+        <p class="lede">Безопасное пространство силы для женщин, где ты обретешь больше, чем ожидаешь.</p>
+        <p class="sub">Открой для себя место, где ты найдешь ответы на свои вопросы, решения давно тянущихся проблем, поддержку и женское комьюнити.</p>
+        <div class="btn-row">
+          <a class="btn" href="#join">Присоединиться к клубу</a>
+        </div>
+        <div class="hero-quote">
+          <div class="mark">“</div>
+          <p>Я создала это место для женщин, опираясь на свое психологическое образование и на свой жизненный опыт, как жены и многодетной мамы. Я знаю, с чем каждый день сталкиваются женщины, через что они проходят и в чем на самом деле нуждаются.</p>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="images/IMG_3708.JPG" alt="Ульяна Мамедова">
+      </figure>
+    </div>
+  </section>
+
+  <!-- AUDIENCE -->
+  <section class="audience" data-screen-label="Для кого клуб">
+    <div class="wrap aud-grid">
+      <div class="aud-left">
+        <p class="eyebrow">Для кого</p>
+        <h2>Это место для женщин, которые:</h2>
+        <img src="images/IMG_3711.JPG" alt="Ульяна Мамедова">
+      </div>
+      <div>
+        <div class="aud-list">
+          <div class="aud-item"><div class="num">01</div><p>Устали быть сильными и тащить все на себе, хотят выдохнуть и почувствовать понимание</p></div>
+          <div class="aud-item"><div class="num">02</div><p>Не чувствуют счастья в отношениях из-за постоянных качель и в голове постоянно крутиться мысль «Сохранить или расстаться?»</p></div>
+          <div class="aud-item"><div class="num">03</div><p>Винят себя в том, что они плохие мамы, плохие жены и делают недостаточно</p></div>
+          <div class="aud-item"><div class="num">04</div><p>Достигают желаемого и зарабатывают деньги через вечное сопротивление и борьбу</p></div>
+          <div class="aud-item"><div class="num">05</div><p>Устали прятать свой потенциал и искать пути его реализации</p></div>
+          <div class="aud-item"><div class="num">06</div><p>Осознают ценность работы над собой, над своим внутренним миром</p></div>
+        </div>
+        <div class="aud-note">
+          <p>Если хотя бы в одном пункте ты узнала себя, тебе в клуб Ульяны Мамедовой.</p>
+          <a class="btn" href="#join">Вступить в клуб</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews" data-screen-label="Отзывы">
+    <div class="wrap head-row">
+      <div>
+        <p class="eyebrow">Отзывы</p>
+        <h2>Мой клуб помог уже сотням женщин:</h2>
+      </div>
+      <a class="btn ghost" href="#routes">Смотреть результаты</a>
+    </div>
+    <div class="ribbon">
+      <article class="review-card">
+        <img src="images/review-image10.jpg" alt="Наталья">
+        <div class="body">
+          <p class="who">Наталья, 15 лет в браке</p>
+          <p class="quote">«Отношения с мужем вышли на новый уровень — стали гармоничнее, слышат и слушают друг друга. Стала выбирать себя без чувства вины. Ушел контроль.»</p>
+        </div>
+      </article>
+      <article class="review-card">
+        <img src="images/review-image1.jpg" alt="Юлия">
+        <div class="body">
+          <p class="who">Юлия</p>
+          <p class="quote">«Я полюбила свое материнство. Курс по детскому здоровью и психологии стал спасением в воспитании дочки. Я научилась любить себя, ухаживать за собой. Внутреннее состояние поменялось, теперь я как магнит притягиваю таких же женщин».</p>
+        </div>
+      </article>
+      <article class="review-card">
+        <img src="images/review-image3.jpg" alt="Марина">
+        <div class="body">
+          <p class="who">Марина — риэлтор, мама, 15 лет в браке</p>
+          <p class="quote">«Без клуба у меня не было бы столько результатов. Я не просто не пожалела — понимаю, что клуб как репетитор: у психолога теория, здесь закрепляю на деле»</p>
+        </div>
+      </article>
+      <article class="review-card">
+        <img src="images/review-image5.jpg" alt="Анна">
+        <div class="body">
+          <p class="who">Анна, 33 года</p>
+          <p class="quote">«Клуб помог справляться с эмоциональной усталостью от ответственности и нагрузки».</p>
+        </div>
+      </article>
+      <article class="review-card">
+        <img src="images/review-image13.jpg" alt="Юлия">
+        <div class="body">
+          <p class="who">Юлия</p>
+          <p class="quote">«В клубе открыла свое ИП, улучшились отношения с мужем и появилось партнерство»</p>
+        </div>
+      </article>
+    </div>
+    <div class="cta-center">
+      <a class="btn" href="#join">Вступить в клуб</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about" data-screen-label="Обо мне">
+    <div class="wrap about-grid">
+      <figure class="about-photo">
+        <img src="images/IMG_3701.JPG" alt="Ульяна Мамедова">
+      </figure>
+      <div>
+        <p class="eyebrow">Знакомство</p>
+        <h2>Я, Ульяна Мамедова:</h2>
+        <ul>
+          <li>Дипломированный психолог (научная степень: магистр психологии)</li>
+          <li>Автор опубликованных научных статей в сфере психологии</li>
+          <li>Создатель мобильного приложения для медитаций и сказок UMrelax</li>
+          <li>Победитель национальной бизнес‑премии</li>
+          <li>Автор самого эффективного метода медитативных практик</li>
+          <li>Мастер по работе с женщинами и семьями</li>
+          <li>Любящая жена и многодетная мама</li>
+        </ul>
+        <p class="idea">Идея клуба пришла ко мне, когда я прошла три самые важные точки роста: в материнстве, в отношениях и в деньгах.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROWTH POINTS -->
+  <section data-screen-label="Точки роста">
+    <div class="wrap">
+      <p class="eyebrow">Мои точки роста</p>
+      <h2 style="max-width: 14em; margin-bottom: 48px;">Материнство, отношения и деньги</h2>
+      <div class="growth-cards">
+        <article class="growth">
+          <figure><img src="images/IMG_3592.JPG" alt="Ульяна с детьми"></figure>
+          <div class="txt">
+            <p class="tag">Точка роста · 01</p>
+            <h3>Материнство</h3>
+            <p>Я чувствовала себя потерянной, уставшей и виноватой. Срывалась на детей, а потом ненавидела себя. Сегодня материнство для меня про любовь, контакт и удовольствие. И я точно знаю, как помочь каждой маме прийти к этому.</p>
+          </div>
+        </article>
+        <article class="growth">
+          <figure><img src="images/IMG_0950.JPG" alt="Ульяна с мужем"></figure>
+          <div class="txt">
+            <p class="tag">Точка роста · 02</p>
+            <h3>Отношения</h3>
+            <p>Мы с мужем прошли через кризисы, молчание и почти развод. И я не понаслышке знаю, каково это метаться между двух огней, то ли сохранять отношения, то ли уходить, то ли любишь его, то ли уже нет. Сейчас мы слышим и уважаем друг друга, а близость стала только глубже.</p>
+          </div>
+        </article>
+        <article class="growth">
+          <figure><img src="images/IMG_3700.JPG" alt="Ульяна Мамедова"></figure>
+          <div class="txt">
+            <p class="tag">Точка роста · 03</p>
+            <h3>Деньги</h3>
+            <p>Мой заработок строился через постоянный стресс и сопротивление. Пока я не поняла, что деньги растут не из напряжения, а из разрешения себе быть больше. Теперь я строю бизнес в кайф и помогаю другим женщинам выходить на новый уровень дохода.</p>
+          </div>
+        </article>
+      </div>
+      <div class="growth-cta">
+        <p>Хочешь также? Жду тебя в своем терапевтическом клубе!</p>
+        <a class="btn" href="#join">Вступить в клуб</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUTES -->
+  <section class="routes" id="routes" data-screen-label="Маршруты к результату">
+    <div class="wrap">
+      <p class="eyebrow">Клуб поможет тебе</p>
+      <h2 style="max-width: 18em;">Клуб Ульяны Мамедовой — это про результат</h2>
+      <p class="intro">В клубе я собрала весь свой профессиональный и личный опыт, чтобы каждая женщина могла пройти свой путь трансформации быстрее, бережнее и с поддержкой. Выбери свой запрос:</p>
+
+      <div class="route-tabs" role="tablist">
+        <button class="route-tab active" data-route="r1">Отношения</button>
+        <button class="route-tab" data-route="r2">Материнство</button>
+        <button class="route-tab" data-route="r3">Деньги</button>
+        <button class="route-tab" data-route="r4">Тело</button>
+        <button class="route-tab" data-route="r5">Потенциал</button>
+      </div>
+
+      <!-- R1 -->
+      <div class="route-panel active" id="r1" data-screen-label="Маршрут: отношения">
+        <p class="route-pain">Ты потеряла связь со своим мужчиной и чувствуешь себя одиноко в отношениях.</p>
+        <div class="route-map">
+          <p class="map-title">Твой маршрут к результату:</p>
+          <div class="steps">
+            <div class="step"><div class="dot">1</div><p class="lbl">Подкасты — расставляем в голове всё по полочкам</p></div>
+            <div class="step"><div class="dot">2</div><p class="lbl">Пилатес для повышения сексуальной энергии</p></div>
+            <div class="step"><div class="dot">3</div><p class="lbl">Готовые ответы на эфирах</p></div>
+            <div class="step"><div class="dot">4</div><p class="lbl">Перепрограммируем себя в медитациях</p></div>
+            <div class="step final"><div class="dot">✦</div><p class="lbl">Результат</p></div>
+          </div>
+        </div>
+        <div class="route-cols">
+          <div class="route-result">
+            <h4>Твой результат:</h4>
+            <ul>
+              <li>Отношения с партнером выйдут на новый уровень</li>
+              <li>Построишь партнерство, в котором тебя слышат, ценят и хотят</li>
+              <li>Уйдут качели «люблю - не люблю»</li>
+            </ul>
+          </div>
+          <div class="route-case">
+            <h4>Результат участниц клуба:</h4>
+            <div class="case-head">
+              <img src="images/review-image10.jpg" alt="Наталья">
+              <p class="nm">Наталья, 15 лет в браке</p>
+            </div>
+            <div class="points">
+              <div class="point">
+                <span class="pt-lbl">Точка А</span>
+                <p>15 лет в браке, ушла близость, каждый жил свою жизнь, постоянный контроль за мужем.</p>
+              </div>
+              <div class="point">
+                <span class="pt-lbl">Точка Б</span>
+                <p>Отношения с мужем вышли на новый уровень — стали гармоничнее, слышат и слушают друг друга. Перестала быть для него «мамочкой» — не лезет в разговор, если он не готов.</p>
+                <p>Сексуальная жизнь стала ярче, муж чаще дарит цветы. Стала выбирать себя без чувства вины. Тревоги стало меньше — отлично работают медитации и энергозарядка. Пришла к выводу: старые установки не работают, пора менять работу. Ушел контроль.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="route-cta">
+          <p>Готова ли ты пройти этот маршрут к результату?</p>
+          <a class="btn" href="#join">Вступить в клуб</a>
+        </div>
+      </div>
+
+      <!-- R2 -->
+      <div class="route-panel" id="r2" data-screen-label="Маршрут: материнство">
+        <p class="route-pain">Ты испытываешь постоянное чувство вины, срываешься, не можешь найти общий язык с ребенком и не знаешь, как правильно.</p>
+        <div class="route-map">
+          <p class="map-title">Твой маршрут к результату:</p>
+          <div class="steps">
+            <div class="step"><div class="dot">1</div><p class="lbl">Изучаем информацию о здоровье детей и внедряем её в жизнь</p></div>
+            <div class="step"><div class="dot">2</div><p class="lbl">Курс по детскому здоровью и психологии</p></div>
+            <div class="step"><div class="dot">3</div><p class="lbl">Поддерживаем своё состояние с помощью подкастов</p></div>
+            <div class="step"><div class="dot">4</div><p class="lbl">Медитации</p></div>
+            <div class="step final"><div class="dot">✦</div><p class="lbl">Результат</p></div>
+          </div>
+        </div>
+        <div class="route-cols">
+          <div class="route-result">
+            <h4>Твой результат:</h4>
+            <ul>
+              <li>Материнство станет местом любви, а не истощения</li>
+              <li>Найдешь контакт с собой и со своим ребенком</li>
+            </ul>
+          </div>
+          <div class="route-case">
+            <h4>Результат участниц клуба:</h4>
+            <div class="case-head">
+              <img src="images/review-image1.jpg" alt="Юлия">
+              <p class="nm">Юлия</p>
+            </div>
+            <div class="points">
+              <div class="point">
+                <span class="pt-lbl">Точка А</span>
+                <p>Устала быть "злой мамой". Постоянно срывалась и испытывала чувство вины. Материнство ощущалось как зона напряжения, внутри была вечная тревога и вина.</p>
+              </div>
+              <div class="point">
+                <span class="pt-lbl">Точка Б</span>
+                <p>«Я полюбила свое материнство. Курс по детскому здоровью и психологии стал спасением в воспитании дочки. Я научилась любить себя, ухаживать за собой. Внутреннее состояние поменялось, теперь я как магнит притягиваю таких же женщин».</p>
+                <p>А курс «Золото Рода» вообще перевернул ее жизнь и после него Юлия начала писать книгу про свой род.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="route-cta">
+          <p>Готова ли ты пройти этот маршрут к результату?</p>
+          <a class="btn" href="#join">Вступить в клуб</a>
+        </div>
+      </div>
+
+      <!-- R3 -->
+      <div class="route-panel" id="r3" data-screen-label="Маршрут: деньги">
+        <p class="route-pain">Ты работаешь на износ, деньги даются через борьбу и сопротивление.</p>
+        <div class="route-map">
+          <p class="map-title">Твой маршрут к результату:</p>
+          <div class="steps">
+            <div class="step"><div class="dot">1</div><p class="lbl">Подкасты</p></div>
+            <div class="step"><div class="dot">2</div><p class="lbl">Тренировки</p></div>
+            <div class="step"><div class="dot">3</div><p class="lbl">Марафон «Секреты заработка больших денег»</p></div>
+            <div class="step"><div class="dot">4</div><p class="lbl">Мантра «Деньги»</p></div>
+            <div class="step"><div class="dot">5</div><p class="lbl">Прогулки каждый день</p></div>
+            <div class="step final"><div class="dot">✦</div><p class="lbl">Результат</p></div>
+          </div>
+        </div>
+        <div class="route-cols">
+          <div class="route-result">
+            <h4>Твой результат:</h4>
+            <ul>
+              <li>Найдешь свою модель роста</li>
+              <li>Начнешь расти в доходе через мышление, тело и разрешение себе большего</li>
+            </ul>
+          </div>
+          <div class="route-case">
+            <h4>Результат участниц клуба:</h4>
+            <div class="case-head">
+              <img src="images/review-image3.jpg" alt="Марина">
+              <p class="nm">Марина — риэлтор, мама, 15 лет в браке</p>
+            </div>
+            <div class="points">
+              <div class="point">
+                <span class="pt-lbl">Точка А</span>
+                <p>Работает много, а денег все равно не хватает.</p>
+              </div>
+              <div class="point">
+                <span class="pt-lbl">Точка Б</span>
+                <p>Доход вырос Х2, почти Х3 — у нее и у мужа вместе. Отношения с мужем поменялись на 100% за год — вместе 15 лет. Научилась не искать в муже минусы и не высказывать — принимать таким, какой есть.</p>
+                <p>На 14 февраля до часу ночи играли в терапевтическую игру «На двоих». Научилась разделять: я — это я, он — это он, всё остальное — ситуация. Поменялись отношения с детьми — стали более дружескими.</p>
+                <p>«Без клуба у меня не было бы столько результатов. Я не просто не пожалела — понимаю, что клуб как репетитор: у психолога теория, здесь закрепляю на деле»</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="route-cta">
+          <p>Готова ли ты пройти этот маршрут к результату?</p>
+          <a class="btn" href="#join">Вступить в клуб</a>
+        </div>
+      </div>
+
+      <!-- R4 -->
+      <div class="route-panel" id="r4" data-screen-label="Маршрут: тело">
+        <p class="route-pain">Ты потеряла контакт со своим телом, чувствуешь постоянное напряжение и не можешь говорить о своих желаниях.</p>
+        <div class="route-map">
+          <p class="map-title">Твой маршрут к результату:</p>
+          <div class="steps">
+            <div class="step"><div class="dot">1</div><p class="lbl">Курс «Стройное и сексуальное тело PRO»</p></div>
+            <div class="step"><div class="dot">2</div><p class="lbl">Медитации на работу с телом</p></div>
+            <div class="step"><div class="dot">3</div><p class="lbl">Тренировки по пилатесу</p></div>
+            <div class="step final"><div class="dot">✦</div><p class="lbl">Результат</p></div>
+          </div>
+        </div>
+        <div class="route-cols">
+          <div class="route-result">
+            <h4>Твой результат:</h4>
+            <ul>
+              <li>Вернешь контакт с телом</li>
+              <li>Уберешь накопленное напряжение</li>
+              <li>Начнешь говорить о своих желаниях и научишься говорить о близости так, чтобы это сближало, а не отдаляло</li>
+            </ul>
+          </div>
+          <div class="route-case">
+            <h4>Результат участниц клуба:</h4>
+            <div class="case-head">
+              <img src="images/review-image5.jpg" alt="Анна">
+              <p class="nm">Анна, 33 года</p>
+            </div>
+            <div class="points">
+              <div class="point">
+                <span class="pt-lbl">Точка А</span>
+                <p>В клуб пришла в состоянии постоянной тревоги, лишний вес, отеки, проблемы с личными границами, их сильно нарушали, лезла ко всем с непрошенными советами.</p>
+              </div>
+              <div class="point">
+                <span class="pt-lbl">Точка Б</span>
+                <p>Похудела на 5 кг. Полностью изменила пищевые привычки — у себя и в семье. Взяла ипотеку — через медитацию после года отказов. Раскачала студию в новом городе — через медитации «про деньги» и «метод миллионера». Сделала максимум заработка в декабре.</p>
+                <p>Научилась ставить границы — не лезет к другим и не даёт нарушать свои границы. Отношения с мужем улучшились — перестала думать «он должен». Победительница в челлендже энергозарядок в клубе.</p>
+                <p>«Клуб помог справляться с эмоциональной усталостью от ответственности и нагрузки».</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="route-cta">
+          <p>Готова ли ты пройти этот маршрут к результату?</p>
+          <a class="btn" href="#join">Вступить в клуб</a>
+        </div>
+      </div>
+
+      <!-- R5 -->
+      <div class="route-panel" id="r5" data-screen-label="Маршрут: потенциал">
+        <p class="route-pain">Ты годами копила в себе потенциал, тормозила себя в росте и занималась самокопанием.</p>
+        <div class="route-map">
+          <p class="map-title">Твой маршрут к результату:</p>
+          <div class="steps">
+            <div class="step"><div class="dot">1</div><p class="lbl">Подкасты</p></div>
+            <div class="step"><div class="dot">2</div><p class="lbl">Медитации</p></div>
+            <div class="step"><div class="dot">3</div><p class="lbl">Марафон «Формула желаний»</p></div>
+            <div class="step"><div class="dot">4</div><p class="lbl">Курс «Золото рода»</p></div>
+            <div class="step final"><div class="dot">✦</div><p class="lbl">Результат</p></div>
+          </div>
+        </div>
+        <div class="route-cols">
+          <div class="route-result">
+            <h4>Твой результат:</h4>
+            <ul>
+              <li>Заменишь сценарии, которые годами тебя тормозили, на те, которые двигают вперед без самокопания и бесконечной терапии</li>
+            </ul>
+          </div>
+          <div class="route-case">
+            <h4>Результат участниц клуба:</h4>
+            <div class="case-head">
+              <img src="images/review-image13.jpg" alt="Юлия">
+              <p class="nm">Юлия</p>
+            </div>
+            <div class="points">
+              <div class="point">
+                <span class="pt-lbl">Точка А</span>
+                <p>Отношения с мужем были нормальные, но видела, как эго шло впереди нее. Ощущала тревогу внутри, пыталась питалась по КБЖУ, постоянная потребность в сладком.</p>
+              </div>
+              <div class="point">
+                <span class="pt-lbl">Точка Б</span>
+                <p>Открыла ИП — рассматривает проект и обращение в президентский фонд культурных инициатив. Пересмотрела отношение к мужу — стала замечать, сколько он создаёт ценностей, в отношениях партнёрство. Муж подарил поездку в Иркутск на фестиваль «Звёзды на Байкале».</p>
+                <p>Ушло эго вперёд — вместо этого благодарность. Нет постоянной фоновой тревоги — ситуативную знает, что делать. Питание стало приносить удовольствие, потребность в сладком снизилась. Завела телеграм-канал. Возобновила занятия по фортепиано. Появилось ощущение: «я привлекательная женщина».</p>
+                <p>«В клубе открыла свое ИП, улучшились отношения с мужем и появилось партнерство»</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="route-cta">
+          <p>Готова ли ты пройти этот маршрут к результату?</p>
+          <a class="btn" href="#join">Вступить в клуб</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INCLUDED -->
+  <section class="included" data-screen-label="Что ты получаешь">
+    <div class="wrap">
+      <p class="eyebrow">Наполнение</p>
+      <h2>Сразу после входа в клуб ты получаешь:</h2>
+      <div class="inc-grid">
+        <div class="inc-card">
+          <h3>Бонусные материалы</h3>
+          <ul>
+            <li>Мантра, когда тебе «плохо» и хочется просто выдохнуть</li>
+            <li>Курс по детскому здоровью от Марины Прокофьевой (схемы по восстановлению иммунитета, расшифровка анализов, схемы по лечению ОРВИ и детская психология)</li>
+            <li>Курс по женскому здоровью от врача гинеколога-эндокринолога</li>
+            <li>Видео-уроки для детей и подростков по телу и речи от Романа Мамедова</li>
+            <li>Зум-сессия «Как не сдаться в кризисное время» — рабочие практики 2026 года</li>
+            <li>«Телесные упражнения и практики для детей»</li>
+          </ul>
+        </div>
+        <div class="inc-card">
+          <h3>Подкасты</h3>
+          <ul>
+            <li>Что такое любовь и почему люди не могут забыть «первую»</li>
+            <li>Почему мы вступаем в зависимые отношения</li>
+            <li>Как сказки и воспитание формируют у ребёнка искажённую картину любви (об этом знают только профи)</li>
+            <li>Как не разрушаться от чужого мнения</li>
+            <li>Подкаст-золото: что влияет на продажи и долгосрочные отношения с клиентом</li>
+          </ul>
+        </div>
+        <div class="inc-card">
+          <h3>При участии Романа Мамедова</h3>
+          <ul>
+            <li>Сильнейший эфир "Как женщине управлять голосом и почему это выгодно всем"</li>
+            <li>Подкаст об отношениях «Как не разойтись, когда трудно...»</li>
+            <li>Эфир «Об отношениях и сексе, взгляд мужчины»</li>
+          </ul>
+        </div>
+        <div class="inc-card flag">
+          <h3>Флагманские курсы Ульяны Мамедовой</h3>
+          <ul>
+            <li>«Золото рода» (полноценная терапия по роду)</li>
+            <li>«Про отношения» (тысячи пар смогли спасти свой брак после данной терапии)</li>
+            <li>«Формула желаний»</li>
+            <li>«Секреты заработка больших денег»</li>
+            <li>«Стройное и сексуальное тело PRO»</li>
+          </ul>
+        </div>
+      </div>
+      <div class="inc-cta">
+        <a class="btn" href="#join">Вступить в клуб</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section class="join" id="join" data-screen-label="Как стать частью клуба">
+    <div class="join-grid">
+      <div class="wrap" style="display:contents;">
+        <div class="txt" style="padding-left: max(28px, calc((100vw - 1180px) / 2 + 28px));">
+          <p class="eyebrow">Подписка</p>
+          <h2>Как стать частью клуба?</h2>
+          <div class="join-facts">
+            <div class="join-fact"><span class="k">01</span><p>Войти в клуб можно только с 1 по 5 число каждого месяца</p></div>
+            <div class="join-fact"><span class="k">02</span><p>Стоимость подписки - 2990руб/месяц</p></div>
+            <div class="join-fact"><span class="k">03</span><p>Подписку можно отменить в любой момент</p></div>
+          </div>
+          <p class="price">2990 ₽ <span>/ месяц</span></p>
+          <p class="q">Готова ли ты к настоящим изменениям?</p>
+          <a class="btn light" href="#join">Вступить в клуб</a>
+        </div>
+      </div>
+      <figure>
+        <img src="images/IMG_3706.JPG" alt="Ульяна Мамедова">
+      </figure>
+    </div>
+  </section>
+
+  <!-- INSIDE -->
+  <section id="inside" data-screen-label="Что тебя ждет в клубе">
+    <div class="wrap">
+      <p class="eyebrow">Внутри клуба</p>
+      <h2>Что тебя ждет в клубе?</h2>
+      <div class="inside-list">
+        <div class="inside-item">
+          <div>
+            <p class="n">01</p>
+            <h3>Две площадки</h3>
+            <p>Терапевтический клуб работает на двух площадках. Есть возможность пользоваться материалами без VPN на GetCourse и с VPN в Telegram-канале.</p>
+          </div>
+          <image-slot id="inside-getcourse" placeholder="Как выглядит GetCourse" radius="14"></image-slot>
+        </div>
+        <div class="inside-item">
+          <div>
+            <p class="n">02</p>
+            <h3>Прямой эфир раз в месяц с Ульяной</h3>
+            <p>Разбор ваших запросов и дополнение ответов знаниями из психологии и личного опыта.</p>
+          </div>
+          <image-slot id="inside-efir" placeholder="Скрин прямых эфиров" radius="14"></image-slot>
+        </div>
+        <div class="inside-item">
+          <div>
+            <p class="n">03</p>
+            <h3>Подкаст раз в неделю</h3>
+            <p>"Скорая помощь" на темы: отношения, деньги, здоровье, воспитание и развитие детей</p>
+          </div>
+          <image-slot id="inside-podcast" placeholder="Скрин подкастов" radius="14"></image-slot>
+        </div>
+        <div class="inside-item">
+          <div>
+            <p class="n">04</p>
+            <h3>Доступ к чату с единомышленницами</h3>
+            <p>Здесь нет токсичности, только рост, поддержка и коллаборации</p>
+          </div>
+          <image-slot id="inside-chat" placeholder="Скрин чата, общение" radius="14"></image-slot>
+        </div>
+        <div class="inside-item">
+          <div>
+            <p class="n">05</p>
+            <h3>Личные истории от Ульяны</h3>
+            <p>Как совмещать семью, бизнес и гармонию. Советы от мамы, жены, психолога и блогера</p>
+          </div>
+          <image-slot id="inside-stories" placeholder="Скрин личных историй" radius="14"></image-slot>
+        </div>
+      </div>
+      <div class="inc-cta">
+        <a class="btn" href="#join">Присоединиться к клубу</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BONUSES -->
+  <section class="bonuses" data-screen-label="Бонусы">
+    <div class="wrap">
+      <p class="eyebrow">Бонусы</p>
+      <h2 style="max-width: 18em;">Бонусы, которые ты получишь, вступая в клуб Ульяны Мамедовой:</h2>
+      <div class="bonus-grid">
+        <div class="bonus-card">
+          <p class="n">01</p>
+          <h3>Живые встречи</h3>
+          <p>Встречи по городам.</p>
+        </div>
+        <div class="bonus-card">
+          <p class="n">02</p>
+          <h3>Специальные условия на другие программы</h3>
+          <p>Привилегии для записи на очные мероприятия, VIP места. Специальные цены на терапевтические программы, медитации, вебинары и прочее.</p>
+        </div>
+        <div class="bonus-card">
+          <p class="n">03</p>
+          <h3>Прямой эфир 1 раз в месяц от Романа Мамедова</h3>
+          <p>На темы: красивый и дорогой голос, дыхание на миллион, движение успешной женщины и тд.</p>
+        </div>
+      </div>
+      <div class="bonus-photo">
+        <img src="images/IMG_0973.JPG" alt="Ульяна и Роман Мамедовы">
+        <div class="cap">
+          <p>Эфиры и подкасты об отношениях мы ведем вместе с мужем — взгляд женщины и взгляд мужчины.</p>
+          <a class="btn" href="#join">Присоединиться к клубу</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" data-screen-label="Частые вопросы">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2>Часто задаваемые вопросы:</h2>
+      <div class="faq-grid">
+        <div>
+          <details open>
+            <summary>Смогу ли я участвовать с телефона?</summary>
+            <div class="faq-a"><p>Да, эфиры и подкасты выходят в закрытом Телеграм канале. Все сохраняется в записи и имеет удобную навигацию.</p></div>
+          </details>
+          <details>
+            <summary>На какой платформе проходит клуб?</summary>
+            <div class="faq-a"><p>Клуб доступен на двух площадках - в Телеграм канале и на платформе Гет курс.</p></div>
+          </details>
+          <details>
+            <summary>Кому подходит клуб?</summary>
+            <div class="faq-a"><p>Всем женщинам от 18 лет, вообще без исключения. Клуб подходит для тех, кто только начинает путь развития и масштабирования + для тех, кто уже был в марафонах, практикует терапевтические инструменты.</p></div>
+          </details>
+          <details>
+            <summary>Через какое время будет результат?</summary>
+            <div class="faq-a">
+              <p>Уже через месяц ты увидишь первые результаты:</p>
+              <ul>
+                <li>Повышение самооценки и эмоционального интеллекта</li>
+                <li>Улучшение отношений в семье</li>
+                <li>Повышение своей значимости и уверенности</li>
+                <li>Спокойное и расслабленное женское состояние</li>
+                <li>Избавление от негативных программ и установок</li>
+                <li>Ежемесячное программирование на любовь, счастье и успех</li>
+                <li>Избавление от эмоциональных качелей</li>
+                <li>Лучшие знания в сфере психологии</li>
+                <li>Личный опыт Ульяны в сфере здоровья, питания, образа жизни</li>
+                <li>Поддержка, опора и место, где рядом единомышленники</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>Сколько времени нужно будет этому уделять?</summary>
+            <div class="faq-a"><p>Вы выбираете сами! Можно ходить на часовые эфиры, можно прослушать 10 минут полезного подкаста и быстро это применить + само ваше нахождение в клубе будет менять ваше состояние и наращивать уровень энергии.</p></div>
+          </details>
+          <details>
+            <summary>В каком стиле подается информация?</summary>
+            <div class="faq-a"><p>"Классный вайб" с юмором и примерами из жизни, профессиональные моменты легким языком. Такие эфиры приятно слушать за завтраком, лежа в ванной, на прогулке, по дороге на работу или в спорт зал.</p></div>
+          </details>
+          <details>
+            <summary>Как попасть в клуб Ульяны Мамедовой?</summary>
+            <div class="faq-a"><p>Оплатите первый месяц подписки. После оплаты в течение 24 часов на вашу электронную почту будут направлены данные для доступа к закрытому Telegram-каналу (где и размещаются материалы клуба).</p></div>
+          </details>
+          <details>
+            <summary>Можно ли отменить подписку?</summary>
+            <div class="faq-a">
+              <p>Вы можете прекратить подписку двумя способами:</p>
+              <p>✅ 1. Самостоятельно отключить рекуррентные платежи</p>
+              <p>Сделайте это в личном кабинете, не позднее чем за 24 часа до окончания текущего периода подписки. После окончания оплаченного периода доступ отключится, а договор автоматически считается расторгнутым.</p>
+              <p>✅ 2. Через службу поддержки</p>
+              <p>Если у вас нет доступа к личному кабинету или хотите убедиться, что подписка действительно отключена — напишите в поддержку.</p>
+              <p>📧 Адрес службы поддержки: blago@umrelax.ru</p>
+            </div>
+          </details>
+        </div>
+        <figure class="faq-side">
+          <img src="images/IMG_0919.JPG" alt="Ульяна Мамедова">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARE -->
+  <section class="care" data-screen-label="Служба заботы">
+    <div class="wrap">
+      <div>
+        <h2>Служба заботы</h2>
+        <p>Остались вопросы? Напишите нам в чат, менеджер поможет и ответит на все вопросы.</p>
+      </div>
+      <a class="btn light" href="mailto:blago@umrelax.ru">Написать</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Терапевтический онлайн клуб Ульяны Мамедовой</p>
+    <a href="#">Документы</a>
+  </div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.route-tab');
+  const panels = document.querySelectorAll('.route-panel');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); });
+      panels.forEach(function(p){ p.classList.remove('active'); });
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.route).classList.add('active');
+    });
+  });
+</script>
+
+<script>
+  (function(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var selectors = [
+      'section .eyebrow', 'section h2',
+      '.hero h1', '.hero .lede', '.hero .sub', '.hero .btn-row', '.hero-quote', '.hero-photo',
+      '.aud-item', '.aud-note',
+      '.review-card', '.reviews .cta-center',
+      '.about li', '.about .idea', '.about-photo',
+      '.growth', '.growth-cta',
+      '.routes .intro', '.route-tabs', '.route-pain', '.route-map', '.route-result', '.route-case', '.route-cta',
+      '.inc-card', '.inc-cta',
+      '.join .txt > *', '.join figure',
+      '.inside-item',
+      '.bonus-card', '.bonus-photo',
+      '#faq details', '.faq-side',
+      '.care p', '.care .btn'
+    ];
+    var els = document.querySelectorAll(selectors.join(','));
+    var counts = new Map();
+    els.forEach(function(el){
+      el.classList.add('reveal');
+      var p = el.parentElement;
+      var i = counts.get(p) || 0;
+      counts.set(p, i + 1);
+      el.style.setProperty('--d', Math.min(i * 0.08, 0.5).toFixed(2) + 's');
+    });
+    function revealAll(){
+      els.forEach(function(el){ el.classList.add('in'); });
+    }
+    if (!('IntersectionObserver' in window)){ revealAll(); return; }
+    // immediately reveal everything already in the first viewport
+    els.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0){ el.classList.add('in'); }
+    });
+    var ioFired = false;
+    var io = new IntersectionObserver(function(entries){
+      ioFired = true;
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function(el){ io.observe(el); });
+    // safety net: if IO never delivers callbacks, show everything
+    setTimeout(function(){ if (!ioFired){ revealAll(); io.disconnect(); } }, 1200);
+  })();
+</script>
+
+</body>
+</html>
